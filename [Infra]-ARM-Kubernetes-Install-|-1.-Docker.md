@@ -1,0 +1,38 @@
+# [Infra] ARM Kubernetes Install | 1. Docker 
+
+## 1. 기본 패키지 설치
+
+- 참고 사이트 : https://docs.docker.com/engine/install/ubuntu/
+
+```bash
+sudo apt-get update -y
+
+sudo apt-get install -y curl
+sudo apt-get install -y apt-transport-https
+sudo apt-get install -y ca-certificates
+sudo apt-get install -y gnupg-agent
+sudo apt-get install -y software-properties-common
+```
+
+## 2. docker 저장소 등록 및 다운로드
+
+``` bash
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+
+sudo apt-key fingerprint 0EBFCD88
+
+#sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+# ARM의 경우 아래를 사용
+sudo add-apt-repository "deb [arch=arm64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+sudo apt-get update -y
+
+sudo apt-get install -y docker-ce 
+sudo apt-get install -y docker-ce-cli 
+sudo apt-get install -y containerd.io
+```
+
+## 3. docker 동작 확인
+
+```bash
+sudo docker run hello-world
+```
