@@ -1,4 +1,4 @@
-# [Infra] ARM Kubernetes Install | 1. Docker 
+# 1. Docker 
 
 ## 1. 기본 패키지 설치
 
