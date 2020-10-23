@@ -27,10 +27,30 @@ sudo apt-key fingerprint 0EBFCD88
 sudo add-apt-repository "deb [arch=arm64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
 
 sudo apt-get update -y
-
 sudo apt-get install -y docker-ce 
 sudo apt-get install -y docker-ce-cli 
 sudo apt-get install -y containerd.io
+
+# cgroup을 systemd로 변경
+cat > /etc/docker/daemon.json <<EOF
+{
+  "exec-opts": ["native.cgroupdriver=systemd"],
+  "log-driver": "json-file",
+  "log-opts": {
+    "max-size": "100m"
+  },
+  "storage-driver": "overlay2"
+}
+EOF
+
+mkdir -p /etc/systemd/system/docker.service.d
+
+systemctl daemon-reload
+systemctl restart docker
+sudo systemctl enable docker
+
+docker info | grep -i cgroup
+
 ```
 
 ## 3. docker 동작 확인
