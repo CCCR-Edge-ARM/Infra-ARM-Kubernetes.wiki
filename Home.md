@@ -7,3 +7,5 @@
 1. [docker Installation](https://github.com/CCCR-Edge-ARM/Infra-ARM-Kubernetes/wiki/%5BInfra%5D-ARM-Kubernetes-Install-%7C-1.-Docker)
 2. [kubernetes Installation](https://github.com/CCCR-Edge-ARM/Infra-ARM-Kubernetes/wiki/%5BInfra%5D-ARM-Kubernetes-Install-%7C-2.-Kubernetes)
 3. [kubeadm Installation](https://github.com/CCCR-Edge-ARM/Infra-ARM-Kubernetes/wiki/%5BInfra%5D-ARM-Kubernetes-Install-%7C-3.-KubeAdm)
+
+### 컨테이너 이미지 빌드 및 쿠버네티스 리소스 생성
