@@ -21,8 +21,9 @@ _- kubelet : the component that runs on all of the machines in your cluster and 
 
 _- kubectl : the command line util to talk to your cluster._
 
+
 ```bash
-sudo apt-get update && sudo apt-get install -y apt-transport-https curl
+sudo apt-get update -y 
 
 curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
 
@@ -30,9 +31,11 @@ cat <<EOF | sudo tee /etc/apt/sources.list.d/kubernetes.list
 deb https://apt.kubernetes.io/ kubernetes-xenial main
 EOF
 
-sudo apt-get update
+apt-get update -y
 
-sudo apt-get install -y kubelet kubeadm kubectl
+apt-get install -y kubelet 
+apt-get install -y kubeadm 
+apt-get install -y kubectl
 
 sudo apt-mark hold kubelet kubeadm kubectl
 
