@@ -11,11 +11,17 @@ net.bridge.bridge-nf-call-iptables = 1
 EOF
 
 sudo sysctl --system
+```
+![image](https://user-images.githubusercontent.com/57717799/97327579-73284480-18b8-11eb-9f95-6a24eca99b67.png)
 
-# kubeadm: the command to bootstrap the cluster.
-# kubelet: the component that runs on all of the machines in your cluster and does things like starting pods and containers.
-# kubectl: the command line util to talk to your cluster.
 
+_- kubeadm : the command to bootstrap the cluster._
+
+_- kubelet : the component that runs on all of the machines in your cluster and does things like starting pods and containers._
+
+_- kubectl : the command line util to talk to your cluster._
+
+```bash
 sudo apt-get update && sudo apt-get install -y apt-transport-https curl
 
 curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
