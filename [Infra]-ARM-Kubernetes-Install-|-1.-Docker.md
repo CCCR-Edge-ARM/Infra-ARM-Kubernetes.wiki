@@ -52,10 +52,6 @@ cat > /etc/docker/daemon.json <<EOF
 }
 EOF
 
-```
-![image](https://user-images.githubusercontent.com/57717799/97327579-73284480-18b8-11eb-9f95-6a24eca99b67.png)
-
-```bash
 
 mkdir -p /etc/systemd/system/docker.service.d
 
