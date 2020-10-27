@@ -6,12 +6,12 @@
 
 ```bash
 sudo apt-get update -y
-
 sudo apt-get install -y curl
 sudo apt-get install -y apt-transport-https
 sudo apt-get install -y ca-certificates
 sudo apt-get install -y gnupg-agent
 sudo apt-get install -y software-properties-common
+sudo apt-get install -y gnupg2
 ```
 
 ## 2. docker 저장소 등록 및 다운로드
