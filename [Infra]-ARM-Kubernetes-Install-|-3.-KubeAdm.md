@@ -26,19 +26,23 @@ sudo kubeadm init --pod-network-cidr=10.244.0.0/16
 
 # Calico의 경우
 sudo kubeadm init --pod-network-cidr=192.168.0.0/16
+```
+![image](https://user-images.githubusercontent.com/57717799/97329184-247baa00-18ba-11eb-8e70-f153e47301b7.png)
 
+```bash
 mkdir -p $HOME/.kube
 sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
+```
+![image](https://user-images.githubusercontent.com/57717799/97329444-6147a100-18ba-11eb-8ecf-222a17d3b269.png)
 
-# 마스터에서도 pod 생성 가능하게 설정
+
+## 3. 마스터에서도 pod 생성 가능하게 설정
+```bash
 kubectl taint nodes --all node-role.kubernetes.io/master-
 ```
+![image](https://user-images.githubusercontent.com/57717799/97329548-820ff680-18ba-11eb-9ee4-bb04829dd0dd.png)
 
-## 3. 동작 확인
-```bash
-kubectl get nodes
-```
 
 ## 4. Deploy Pod Network to Cluster
 
@@ -50,10 +54,15 @@ sudo kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Do
 # Calico 경우
 curl https://docs.projectcalico.org/manifests/canal.yaml -O
 kubectl apply -f canal.yaml
+```
+![image](https://user-images.githubusercontent.com/57717799/97329661-a1a71f00-18ba-11eb-87de-ca88bc5a9a08.png)
 
+```bash
 kubectl get pods --all-namespaces
 kubectl get nodes -o wide
 ```
+![image](https://user-images.githubusercontent.com/57717799/97329753-c00d1a80-18ba-11eb-81a1-271a17165cec.png)
+
 
 ## 5. Metallb
 -  참고 https://metallb.universe.tf/installation/
@@ -69,7 +78,10 @@ kubectl create secret generic -n metallb-system memberlist --from-literal=secret
 
 kubectl get pods -n metallb-system
 kubectl get pods -n metallb-system -o wide
+```
+![image](https://user-images.githubusercontent.com/57717799/97329818-d31fea80-18ba-11eb-95f0-bc8702b2717f.png)
 
+```bash
 vi metallb-config.yaml
 >
 apiVersion: v1
@@ -86,15 +98,18 @@ data:
       - 192.168.72.102-192.168.72.103
 
 kubectl apply -f metallb-config.yaml
-
 kubectl get services
-
 ```
+![image](https://user-images.githubusercontent.com/57717799/97329908-eb900500-18ba-11eb-89bb-4c6268fb3cc3.png)
 
 
 ## 6. Worker 등록
 ```bash
+# flannel의 경우
 kubeadm join 10.0.10.51:6443 --token gww8r6.r4nbpaz9hv7y3hj1 --discovery-token-ca-cert-hash sha256:53b634202f296fd2244c94f92821a9bf3fe6d2ec926df3c1da123248f33a6adf
 
-kubectl get nodes
+# Calico
+kubeadm join 192.168.0.25:6443 --token xddbd3.cjvxy7kzeq6pwumg \
+    --discovery-token-ca-cert-hash sha256:672d63ac6d41612b83cb9731d399d345d005acea0bed338dc80d668d56443772
 ```
+![image](https://user-images.githubusercontent.com/57717799/97330022-0f534b00-18bb-11eb-818e-d5f80a7ca659.png)
