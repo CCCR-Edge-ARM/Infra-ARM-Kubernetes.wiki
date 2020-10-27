@@ -41,3 +41,5 @@ sudo apt-mark hold kubelet kubeadm kubectl
 
 kubeadm version
 ```
+
+![image](https://user-images.githubusercontent.com/57717799/97328578-81c32b80-18b9-11eb-875d-e7aa09f2be6c.png)
