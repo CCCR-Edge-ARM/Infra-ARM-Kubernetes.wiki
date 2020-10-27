@@ -113,3 +113,10 @@ kubeadm join 192.168.0.25:6443 --token xddbd3.cjvxy7kzeq6pwumg \
     --discovery-token-ca-cert-hash sha256:672d63ac6d41612b83cb9731d399d345d005acea0bed338dc80d668d56443772
 ```
 ![image](https://user-images.githubusercontent.com/57717799/97330022-0f534b00-18bb-11eb-818e-d5f80a7ca659.png)
+
+## 7. 확인
+```bash
+kubectl get podes
+```
+
+![image](https://user-images.githubusercontent.com/57717799/97330261-5ccfb800-18bb-11eb-8e72-6f535a597cf6.png)
