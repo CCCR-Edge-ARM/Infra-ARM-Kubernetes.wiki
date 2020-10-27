@@ -5,7 +5,11 @@
 
 ```bash
 sudo swapoff –a
+```
+![image](https://user-images.githubusercontent.com/57717799/97329021-f1d1b180-18b9-11eb-86a3-9efc81d7e8a2.png)
 
+## 2. 노드의 호스트 설정
+```
 # 마스터 노드
 sudo hostnamectl set-hostname master
 
@@ -13,16 +17,15 @@ sudo hostnamectl set-hostname master
 sudo hostnamectl set-hostname worker
 ```
 
-## 2. Master 등록
+## 3. Master 등록
 
 ```bash
-# 마스터에서 동작
+
 # flannel의 경우
 sudo kubeadm init --pod-network-cidr=10.244.0.0/16
 
 # Calico의 경우
 sudo kubeadm init --pod-network-cidr=192.168.0.0/16
-
 
 mkdir -p $HOME/.kube
 sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
@@ -53,10 +56,9 @@ kubectl get nodes -o wide
 ```
 
 ## 5. Metallb
+-  참고 https://metallb.universe.tf/installation/
 
 ```bash
-# 참고 https://metallb.universe.tf/installation/
-
 kubectl edit configmap -n kube-system kube-proxy
 
 kubectl apply -f https://raw.githubusercontent.com/metallb/metallb/v0.9.4/manifests/namespace.yaml
@@ -93,4 +95,6 @@ kubectl get services
 ## 6. Worker 등록
 ```bash
 kubeadm join 10.0.10.51:6443 --token gww8r6.r4nbpaz9hv7y3hj1 --discovery-token-ca-cert-hash sha256:53b634202f296fd2244c94f92821a9bf3fe6d2ec926df3c1da123248f33a6adf
+
+kubectl get nodes
 ```
