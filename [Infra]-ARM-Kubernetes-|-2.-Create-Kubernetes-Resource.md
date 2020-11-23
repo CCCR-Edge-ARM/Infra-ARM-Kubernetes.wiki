@@ -171,8 +171,8 @@ spec:
 - 리소스 생성
 ```bash
 # 레플리카셋 생성
-$ kubectl create -f db-rs.yml
+$ kubectl create -f web-rs.yml
 
 # 서비스(로드밸런서) 생성
-$ kubectl create -f db-lb.yml
+$ kubectl create -f web-lb.yml
 ```
