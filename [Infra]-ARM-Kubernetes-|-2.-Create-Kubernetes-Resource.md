@@ -67,7 +67,7 @@ spec:
 ```
 
 - DB 연결을 위한 서비스(로드밸런서) 생성 파일
-- db-rs.yml
+- db-lb.yml
 
 ```yaml
 apiVersion: v1
@@ -144,7 +144,7 @@ spec:
 ```
 
 - Web 연결을 위한 서비스(로드밸런서) 생성 파일
-- web-rs.yml
+- web-lb.yml
 
 ```yaml
 apiVersion: v1
