@@ -116,7 +116,7 @@ kubeadm join 192.168.0.25:6443 --token xddbd3.cjvxy7kzeq6pwumg \
 
 ## 7. 확인
 ```bash
-kubectl get podes
+kubectl get nodes
 ```
 
 ![image](https://user-images.githubusercontent.com/57717799/97330261-5ccfb800-18bb-11eb-8e72-6f535a597cf6.png)
