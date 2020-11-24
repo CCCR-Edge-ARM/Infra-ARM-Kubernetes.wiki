@@ -26,6 +26,10 @@ sudo kubeadm init --pod-network-cidr=10.244.0.0/16
 
 # Calico의 경우
 sudo kubeadm init --pod-network-cidr=192.168.0.0/16
+
+# 고가용성을 위해 master node를 여러개 생성 할 시
+녀애 kubeadm init --pod-network-cidr "10.244.0.0/16" \
+--control-plane-endpoint="<kubeadm init을 실행하는 마스터 노드 ip>" --upload-certs
 ```
 ![image](https://user-images.githubusercontent.com/57717799/97329184-247baa00-18ba-11eb-8e70-f153e47301b7.png)
 
