@@ -160,7 +160,7 @@ spec:
 
   # 매치할 파드 Label 선택
   selector:
-    app: db
+    app: web
     
   # 포트 설정
   ports:
